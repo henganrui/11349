@@ -1,0 +1,74 @@
+﻿<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="google" content="notranslate" />
+<title>{pboot:if('{sort:title}'=='')}{pboot:pagetitle}{else}{sort:title}{/pboot:if}</title>
+<meta name="keywords" content="{pboot:if('{sort:keywords}'=='')}{pboot:pagekeywords}{else}{sort:keywords}{/pboot:if}">
+<meta name="description" content="{pboot:if('{sort:description}'=='')}{pboot:pagedescription}{else}{sort:description}{/pboot:if}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{pboot:sitedomain}/skin/css/bootstrap.min.css" type="text/css" media="all">
+<link rel="stylesheet" href="{pboot:sitedomain}/skin/css/style.css" type="text/css" media="all">
+<link rel="stylesheet" href="{pboot:sitedomain}/skin/css/responsive.css" type="text/css" media="all">
+<script src="{pboot:sitedomain}/skin/js/translate.js"></script>
+</head>
+<body>
+{include file=head.html}
+{pboot:sort scode={sort:tcode}}
+<section class="breadcumb-section banbg" style="background: url([sort:pic]) no-repeat center; background-size: cover">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="breadcumb-title">
+          <h2>[sort:name]</h2>
+        </div>
+        <div class="breadcumb-inner">
+          <ul>
+            <li>{pboot:position indextext=HOME}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{/pboot:sort}
+<div class="blogs-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="row blogs-pr">
+          {pboot:list num=8 order=sorting}
+          <div class='col-lg-6 wow fadeInUp' data-wow-delay='.1s'>
+            <div class='position-relative rounded overflow-hidden'><a href='[list:link]'>
+              <div class='overflow-hidden'><img class='img-fluid' src='[list:ico]' alt='[list:title]'> </div>
+              </a>
+              <div class='bg-light text-center p-4'>
+                <h6><a href='[list:link]'>[list:title]</a></h6>
+              </div>
+            </div>
+          </div>
+          {/pboot:list}
+        </div>
+        {pboot:if({page:rows}>0)}
+        <div class="pagebar">
+        <div class="pagination">
+        <a class="page-item page-link hidden-sm" href="{page:index}" title="HOME">HOME</a>
+        <a class="page-item page-link st" href="{page:pre}" title=""><<</a>
+        {page:numbar}
+        <a class="page-item page-link" href="javascript:;" title="">{page:current}/{page:count}</a>
+        <a class="page-item page-link st" href="{page:next}" title="">>></a>
+        <a class="page-item page-link hidden-sm" href="{page:last}" title="END">END</a>
+        </div>
+        </div>	
+        {else}
+        <div class="tac text-secondary">NO DATA!</div>
+        {/pboot:if}
+      </div>
+      {include file=right.html}
+    </div>
+  </div>
+</div>
+{include file=foot.html}
+</body>
+</html>

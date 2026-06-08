@@ -1,0 +1,135 @@
+﻿<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="google" content="notranslate" />
+<title>{pboot:sitetitle}</title>
+<meta name="keywords" content="{pboot:sitekeywords}">
+<meta name="description" content="{pboot:sitedescription}">
+<meta name="author" content="www.adminbuy.cn k715" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{pboot:sitedomain}/skin/css/bootstrap.min.css" type="text/css" media="all">
+<link rel="stylesheet" href="{pboot:sitedomain}/skin/css/style.css" type="text/css" media="all">
+<link rel="stylesheet" href="{pboot:sitedomain}/skin/css/responsive.css" type="text/css" media="all">
+<script src="{pboot:sitedomain}/skin/js/translate.js"></script>
+</head>
+<body>
+{include file=head.html}
+{pboot:slide gid=1 num=1}
+<div class="hero-slider banbg" data-background="[slide:src]">
+  <section class="hero-section">
+    <div class="container">
+      <div class="row hero-bg">
+        <div class="col-lg-6">
+          <div class="hero-content">
+            <h2>[slide:title]</h2>
+            <p>[slide:subtitle]</p>
+            <div class="slider-button">
+              <div class="section-button"><a href="[slide:link]">More</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6"> </div>
+      </div>
+    </div>
+  </section>
+</div>
+{/pboot:slide}
+{pboot:sort scode=2}
+<section class="feature-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 wow fadeInDown">
+        <div class="bst-section-title">
+          <h2>[sort:name]</h2>
+        </div>
+      </div>
+      {pboot:list scode=[sort:scode] num=8 order=sorting}
+      <div class='col-lg-3 col-md-6  wow fadeInLeft' data-wow-delay='.[list:i]s'><a href='[list:link]'>
+        <div class='single-feature-box'>
+          <div class='feature-icon'><img src='[list:ico]' alt='[list:title]'></div>
+          <div class='feature-title'>
+            <h3>[list:title]</h3>
+          </div>
+        </div>
+        </a></div>
+      {/pboot:list}
+    </div>
+  </div>
+</section>
+{/pboot:sort}
+{pboot:sort scode=1}
+<section class="about-section">
+  <div class="container">
+    <div class="row">
+       {pboot:content scode=1}
+      <div class="col-lg-6">
+        <div class="about-thumb"> <img class="wow fadeInLeft" data-wow-delay="0.3s" src="[content:ico]" alt="[content:title]"></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="about_right">
+          <div class="bst-section-title text-left wow fadeInRight" data-wow-delay="0.3s">
+            <h2>[content:title]</h2>
+          </div>
+          <div class="about-details wow fadeInRight" data-wow-delay="0.5s">
+            <p style="color: #212529">[content:content drophtml=1 dropblank=1 len=600 more='...']</p>
+          </div>
+          <div class="section-button wow fadeInRight" data-wow-delay="0.7s" style="margin-top:10px"> <a href="[content:link]">Contact Us</a> </div>
+        </div>
+      </div>
+      {/pboot:content}
+    </div>
+  </div>
+</section>
+{/pboot:sort}
+{pboot:sort scode=8}
+<section class="team-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 wow fadeInDown">
+        <div class="bst-section-title">
+          <h2>[sort:name]</h2>
+        </div>
+      </div>
+      {pboot:list scode=[sort:scode] num=4 order=sorting}
+      <div class='col-lg-3 col-md-6 wow fadeInUp' data-wow-delay='0.3s'><a href='[list:link]'>
+        <div class='team-single-box'>
+          <div class='team-thumb'><img src='[list:ico]' alt='[list:title]'></div>
+          <div class='team-title'>
+            <h6>[list:title]</h6>
+          </div>
+        </div>
+        </a></div>
+      {/pboot:list}
+    </div>
+  </div>
+</section>
+{/pboot:sort}
+{pboot:sort scode=9}
+<section class="portfolio-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 wow fadeInDown">
+        <div class="bst-section-title">
+          <h2>[sort:name]</h2>
+        </div>
+      </div>
+      {pboot:list scode=[sort:scode] num=3 order=sorting}
+      <div class='col-lg-4 col-md-6 wow fadeInUp' data-wow-delay='.3s'>
+        <div class='portfolio-single-box'>
+          <div class='portfolio-thumb'><a href='[list:link]'><img src='[list:ico]' alt='[list:title]'></a></div>
+          <div class='portfolio-content pt-2 overlay'>
+            <h3><a href='[list:link]'>[list:title]</a></h3>
+            <p>​[list:description lencn=40]</p>
+          </div>
+        </div>
+      </div>
+      {/pboot:list}
+    </div>
+  </div>
+</section>
+{/pboot:sort}
+{include file=foot.html}
+</body>
+</html>

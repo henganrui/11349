@@ -1,0 +1,22 @@
+<div class="col-lg-4">
+  <div class="blog-right-side">
+    <div class="widget-categories-box"> 
+      <!-- categories title -->
+      <h4 class="sidebar-title"> Category </h4>
+      <!-- widget categories menu -->
+      <div class="widget-categories-menu">
+        <ul>
+          {pboot:if('{pboot:nav parent={sort:scode}}[nav:name]{/pboot:nav}'!='')}
+          {pboot:nav num=50 parent={sort:tcode}}
+          <li><a href='[nav:link]'>[nav:name]</a></li>
+          {/pboot:nav}
+          {else}
+          {pboot:nav parent={sort:pcode}}
+          <li><a href='[nav:link]'>[nav:name]</a></li>
+          {/pboot:nav}
+          {/pboot:if}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
